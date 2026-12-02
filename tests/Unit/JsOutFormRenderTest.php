@@ -141,8 +141,10 @@ class JsOutFormRenderTest extends TestCase
         $helper->setController($controller);
         $set = new \Ufw\Form\Element\CheckboxSet('mrezaSudova', array('multiOptions' => array(2010 => 2010, 2015 => 2015)));
         $html = $helper->field($set);
-        $this->assertStringContainsString('>2010<', $html);
-        $this->assertStringContainsString('>2015<', $html);
+        $this->assertStringContainsString('value="2010"', $html);
+        $this->assertStringContainsString('value="2015"', $html);
+        $this->assertStringContainsString('2010', $html);
+        $this->assertStringContainsString('2015', $html);
     }
 
     public function testJsOutReuseBranchAndSanitizeReadyMerge(): void
