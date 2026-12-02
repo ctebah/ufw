@@ -2,7 +2,7 @@
 
 /**
  * @var array<int|string, mixed> $items
- * @var string $currentUrl
+ * @var string|null $currentUrl
  * @var \Ufw\Helper\Partial $this
  */
 if (!isset($currentUrl)) {

@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0-rc.4] - 2026-12-02
+
+**Release candidate** — follow-up to rc.3. Composer: `1.1.0-rc.4` or `^1.1@RC`.
+
+### Fixed
+
+- **Menu partial:** mark `currentUrl` as nullable in `menu-generic.php` for PHPStan level 10 (runtime default unchanged).
+
 ## [1.1.0-rc.3] - 2026-12-02
 
 **Release candidate** — follow-up to rc.2 before 1.1.0 GA. Composer: `1.1.0-rc.3` or `^1.1@RC`.
