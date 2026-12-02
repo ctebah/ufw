@@ -18,7 +18,7 @@ $ord = 1;
         <div class="checkbox">
             <?php echo $this->html5Tag()->void('input', ['value' => $optKey, 'id' => $element->getId() . '-' . $ord, 'checked' => is_array($selectedValues = $element->getValue()) && in_array($optKey, $selectedValues, false)] + $element->getAttribs()); ?>
             <label for="<?php echo $element->getId() . '-' . $ord++; ?>">
-                <?php echo htmlspecialchars(is_string($optValue) ? $optValue : '', ENT_QUOTES | ENT_HTML5); ?>
+                <?php echo htmlspecialchars(is_scalar($optValue) ? (string) $optValue : '', ENT_QUOTES | ENT_HTML5); ?>
             </label>
         </div>
     <?php endforeach; ?>

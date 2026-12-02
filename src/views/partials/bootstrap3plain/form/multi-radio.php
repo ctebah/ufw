@@ -19,7 +19,7 @@
         <div class="radio">
             <?php echo $this->html5Tag()->void('input', ['value' => $optKey, 'id' => $element->getId() . '-' . $ord, 'checked' => is_string($elementValue = $element->getValue()) && $elementValue == $optKey] + $element->getAttribs()); ?>
             <label for="<?php echo $element->getId() . '-' . $ord++; ?>">
-                <?php echo htmlspecialchars(is_string($optValue) ? $optValue : '', ENT_QUOTES | ENT_HTML5); ?>
+                <?php echo htmlspecialchars(is_scalar($optValue) ? (string) $optValue : '', ENT_QUOTES | ENT_HTML5); ?>
             </label>
         </div>
     <?php endforeach; ?>

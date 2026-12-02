@@ -133,6 +133,18 @@ class JsOutFormRenderTest extends TestCase
         $this->assertStringContainsString('checkbox', $helper->field($set));
     }
 
+    public function testBootstrap3plainCheckboxSetRendersNumericOptionLabels(): void
+    {
+        Paths::setApplicationPath(TestAppPaths::app());
+        list(, $controller) = ApplicationFixtures::bareWithController(self::formFixtureAppConfig());
+        $helper = new Bootstrap3plain();
+        $helper->setController($controller);
+        $set = new \Ufw\Form\Element\CheckboxSet('mrezaSudova', array('multiOptions' => array(2010 => 2010, 2015 => 2015)));
+        $html = $helper->field($set);
+        $this->assertStringContainsString('>2010<', $html);
+        $this->assertStringContainsString('>2015<', $html);
+    }
+
     public function testJsOutReuseBranchAndSanitizeReadyMerge(): void
     {
         $tmp = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'ufw-jsout-' . uniqid('', true);
