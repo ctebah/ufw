@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0-rc.3] - 2026-12-02
+
+**Release candidate** — follow-up to rc.2 before 1.1.0 GA. Composer: `1.1.0-rc.3` or `^1.1@RC`.
+
+### Fixed
+
+- **Menu:** `Menu` helper passes `currentUrl` into `menu-generic.php` so active-item highlighting works; partial defaults `currentUrl` when omitted.
+- **Middleware (JsonRequest):** read `Content-Type` without `@list()`; avoids notices when the header is missing.
+
 ## [1.1.0-rc.2] - 2026-12-02
 
 **Release candidate** — follow-up to rc.1 before 1.1.0 GA. Composer: `1.1.0-rc.2` or `^1.1@RC`.
@@ -9,8 +18,6 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 
 - **Forms (Bootstrap 3/4/5 and plain variants):** `multi-checkbox`, `multi-radio`, and `multi-select` partials render **scalar** `multiOptions` labels again (e.g. integer years from `array_flip` on id-keyed lists). Since rc.1, labels were shown only when `is_string($optValue)`, which left numeric labels blank; aligns with 1.0.x `htmlspecialchars($optValue)` behaviour for scalars.
-- **Menu:** `Menu` helper passes `currentUrl` into `menu-generic.php` so active-item highlighting works; partial defaults `currentUrl` when omitted.
-- **Middleware (JsonRequest):** read `Content-Type` without `@list()`; avoids notices when the header is missing.
 
 ## [1.1.0-rc.1] - 2026-11-07
 
