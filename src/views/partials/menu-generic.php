@@ -5,6 +5,9 @@
  * @var string $currentUrl
  * @var \Ufw\Helper\Partial $this
  */
+if (!isset($currentUrl)) {
+    $currentUrl = '';
+}
 $wrapper = \Ufw\array_get_and_unset($items, 'wrapper');
 if (!is_array($wrapper)) {
     $wrapper = array();

@@ -27,9 +27,9 @@
         $selected = $element->getAllowMultiple()
             ? (is_array($elementValue) && in_array($optKey, $elementValue, false))
             : (is_string($elementValue) && $elementValue !== '' && $elementValue == $optKey);
-        $optLabel = is_string($optValue) ? $optValue : '';
+        $optLabel = is_scalar($optValue) ? (string) $optValue : '';
         ?>
-        <?php echo $this->html5Tag()->full('option', ['value' => $optKey, 'selected' => $selected], htmlspecialchars(is_string($optValue) ? $optValue : '', ENT_QUOTES | ENT_HTML5)); ?>
+        <?php echo $this->html5Tag()->full('option', ['value' => $optKey, 'selected' => $selected], htmlspecialchars($optLabel, ENT_QUOTES | ENT_HTML5)); ?>
     <?php endforeach; ?>
     
     <?php echo $this->html5Tag()->close(); ?>

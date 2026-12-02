@@ -17,7 +17,8 @@ class JsonRequest extends Base
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler) : ResponseInterface
     {
-        @list ($cth) = $request->getHeader('content-type');
+        $contentTypeHeaders = $request->getHeader('content-type');
+        $cth = isset($contentTypeHeaders[0]) ? $contentTypeHeaders[0] : null;
         if ($cth && !strcmp($cth, 'application/json')) {
             $json = json_decode($this->getPhpInput(), true);
             if (JSON_ERROR_NONE !== json_last_error()) {

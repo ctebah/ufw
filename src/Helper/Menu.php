@@ -66,7 +66,8 @@ class Menu extends Base
     public function render($script = null)
     {
         return $this->partial($script ?? 'menu-generic.php', [
-            'items' => $this->getConfig()
+            'items' => $this->getConfig(),
+            'currentUrl' => $this->url(array(), false, false, null),
         ]);
     }
 
